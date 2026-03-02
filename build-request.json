@@ -1,0 +1,118 @@
+{
+  "kind": "build_request",
+  "title": "Add official logo to Navigation, Footer, Loading Screen, and Favicon",
+  "projectName": "Imagine Unisex Salon",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-33",
+      "text": "Save the uploaded Imagine Unisex Salon logo image (circular black & gold badge with woman's silhouette, red accent, and tagline 'The Ultimate Salon Experience') as a static asset at frontend/public/assets/generated/salon-logo.png for use across the site.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "Please implement the logo across the navigation bar, footer, loading screen, and favicon as discussed."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Logo image is saved at frontend/public/assets/generated/salon-logo.png",
+        "Image is sharp and high-resolution (at least 512x512)"
+      ]
+    },
+    {
+      "id": "REQ-34",
+      "text": "Update frontend/src/components/Navigation.tsx to replace the current text-based salon name with the salon logo image (frontend/public/assets/generated/salon-logo.png). Apply CSS mix-blend-mode: lighten (or screen) so the black background blends seamlessly into the dark navigation bar. Size the logo to approximately 48px height on desktop and 40px on mobile, maintaining aspect ratio. The logo must be fully responsive and crisp on all screen sizes.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "Navigation bar (replace the text-based salon name)",
+          "Use the logo with transparent background so it blends naturally with the premium dark theme."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Text-based salon name is replaced by the logo image in the navigation bar",
+        "Logo has no visible black background box — blends naturally into the dark nav",
+        "Logo is 48px tall on desktop, 40px on mobile",
+        "Logo remains sharp and properly aligned across all breakpoints"
+      ]
+    },
+    {
+      "id": "REQ-35",
+      "text": "Update frontend/src/components/Footer.tsx to include the salon logo image (frontend/public/assets/generated/salon-logo.png) in the footer's brand/identity area. Apply CSS mix-blend-mode: lighten so the black background blends into the dark footer background. Size the logo to approximately 80px height in the footer, centered or left-aligned to match the existing footer layout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "Footer section",
+          "Use the logo with transparent background so it blends naturally with the premium dark theme."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Logo appears in the footer brand area",
+        "No black background box visible — blends into footer background",
+        "Logo is approximately 80px tall and properly responsive"
+      ]
+    },
+    {
+      "id": "REQ-36",
+      "text": "Update frontend/src/components/LoadingScreen.tsx to display the salon logo image (frontend/public/assets/generated/salon-logo.png) as the centrepiece of the loading animation, replacing or accompanying the current text-based salon name. Apply CSS mix-blend-mode: lighten so the black background disappears against the dark loading screen. Size the logo to approximately 160px on desktop and 120px on mobile. The logo should fade in as part of the existing cinematic entrance animation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "Loading screen (if available)",
+          "Use the logo with transparent background so it blends naturally with the premium dark theme."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Logo appears on the loading screen as the main visual element",
+        "Black background blends naturally into the dark loading screen background",
+        "Logo fades in smoothly as part of the existing loading animation",
+        "Logo is approximately 160px on desktop and 120px on mobile"
+      ]
+    },
+    {
+      "id": "REQ-37",
+      "text": "Update frontend/index.html to set the favicon to the salon logo. Add a <link rel='icon'> tag pointing to /assets/generated/salon-logo.png (or a 32x32 / 64x64 version) so the logo appears as the browser tab icon.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "Favicon (browser tab icon)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Browser tab displays the Imagine Unisex Salon logo as the favicon",
+        "Favicon link tag is present in frontend/index.html pointing to the logo asset"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify any files under frontend/src/hooks/ or frontend/src/components/ui/",
+    "Do not alter any existing functionality — only add/update logo placement",
+    "Logo blending must use CSS techniques (mix-blend-mode: lighten or screen) — do not require a separately edited transparent PNG"
+  ],
+  "nonGoals": [
+    "Redesigning or restructuring any existing sections",
+    "Changing color palette or typography",
+    "Modifying backend logic",
+    "Altering any phone numbers, WhatsApp links, or Instagram links"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Circular salon badge logo: black background with gold ring border, stylized woman's side-profile silhouette in black and white with red crescent accent, arched text 'IMAGINE UNISEX SALON' at top and tagline 'THE ULTIMATE SALON EXPERIENCE' at bottom, all in white lettering (salon-logo.dim_512x512.png)"
+    ],
+    "edits": []
+  }
+}

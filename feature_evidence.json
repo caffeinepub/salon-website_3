@@ -1,0 +1,103 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-save-the-uploaded-imagine-unisex-salon-logo-image-circular-black-gold-badge-with-woman-s-silhouette-red-accent-and-tagline-the-ultimate-salon-experience-as-a-static-asset-at-frontend-public-assets-generated-salon-logo-png-for-use-across-the-site",
+      "featureTitle": "Save the uploaded Imagine Unisex Salon logo image (circular black & gold badge with woman's silhouette, red accent, and tagline 'The Ultimate Salon Experience') as a static asset at frontend/public/assets/generated/salon-logo.png for use across the site.",
+      "files": [],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-33"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-frontend-src-components-navigation-tsx-to-replace-the-current-text-based-salon-name-with-the-salon-logo-image-frontend-public-assets-generated-salon-logo-png-apply-css-mix-blend-mode-lighten-or-screen-so-the-black-background-blends-seamlessly-into-the-dark-navigation-bar-size-the-logo-to-approximately-48px-height-on-desktop-and-40px-on-mobile-maintaining-aspect-ratio-the-logo-must-be-fully-responsive-and-crisp-on-all-screen-sizes",
+      "featureTitle": "Update frontend/src/components/Navigation.tsx to replace the current text-based salon name with the salon logo image (frontend/public/assets/generated/salon-logo.png). Apply CSS mix-blend-mode: lighten (or screen) so the black background blends seamlessly into the dark navigation bar. Size the logo to approximately 48px height on desktop and 40px on mobile, maintaining aspect ratio. The logo must be fully responsive and crisp on all screen sizes.",
+      "files": [
+        "frontend/src/components/Navigation.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-34"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-frontend-src-components-footer-tsx-to-include-the-salon-logo-image-frontend-public-assets-generated-salon-logo-png-in-the-footer-s-brand-identity-area-apply-css-mix-blend-mode-lighten-so-the-black-background-blends-into-the-dark-footer-background-size-the-logo-to-approximately-80px-height-in-the-footer-centered-or-left-aligned-to-match-the-existing-footer-layout",
+      "featureTitle": "Update frontend/src/components/Footer.tsx to include the salon logo image (frontend/public/assets/generated/salon-logo.png) in the footer's brand/identity area. Apply CSS mix-blend-mode: lighten so the black background blends into the dark footer background. Size the logo to approximately 80px height in the footer, centered or left-aligned to match the existing footer layout.",
+      "files": [
+        "frontend/src/components/Footer.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-35"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-frontend-src-components-loadingscreen-tsx-to-display-the-salon-logo-image-frontend-public-assets-generated-salon-logo-png-as-the-centrepiece-of-the-loading-animation-replacing-or-accompanying-the-current-text-based-salon-name-apply-css-mix-blend-mode-lighten-so-the-black-background-disappears-against-the-dark-loading-screen-size-the-logo-to-approximately-160px-on-desktop-and-120px-on-mobile-the-logo-should-fade-in-as-part-of-the-existing-cinematic-entrance-animation",
+      "featureTitle": "Update frontend/src/components/LoadingScreen.tsx to display the salon logo image (frontend/public/assets/generated/salon-logo.png) as the centrepiece of the loading animation, replacing or accompanying the current text-based salon name. Apply CSS mix-blend-mode: lighten so the black background disappears against the dark loading screen. Size the logo to approximately 160px on desktop and 120px on mobile. The logo should fade in as part of the existing cinematic entrance animation.",
+      "files": [
+        "frontend/src/components/LoadingScreen.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-36"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-frontend-index-html-to-set-the-favicon-to-the-salon-logo-add-a-link-rel-icon-tag-pointing-to-assets-generated-salon-logo-png-or-a-32x32-64x64-version-so-the-logo-appears-as-the-browser-tab-icon",
+      "featureTitle": "Update frontend/index.html to set the favicon to the salon logo. Add a <link rel='icon'> tag pointing to /assets/generated/salon-logo.png (or a 32x32 / 64x64 version) so the logo appears as the browser tab icon.",
+      "files": [
+        "frontend/index.html"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-37"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

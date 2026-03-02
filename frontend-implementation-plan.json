@@ -1,0 +1,87 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add official logo to Navigation, Footer, Loading Screen, and Favicon",
+  "requirements": [
+    {
+      "id": "REQ-33",
+      "summary": "Save the Imagine Unisex Salon logo as a static asset for site-wide use",
+      "acceptanceCriteria": [
+        "Logo image is saved at frontend/public/assets/generated/salon-logo.dim_512x512.png",
+        "Image is sharp and high-resolution (at least 512x512)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/salon-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Save the circular Imagine Unisex Salon logo (black background with gold ring border, woman's silhouette, red accent, arched text) as a 512x512 PNG asset. This logo will be referenced across navigation, footer, loading screen, and favicon components using the workspace path frontend/public/assets/generated/salon-logo.dim_512x512.png."
+        }
+      ]
+    },
+    {
+      "id": "REQ-34",
+      "summary": "Replace text-based salon name in navigation with the official logo image",
+      "acceptanceCriteria": [
+        "Text-based salon name is replaced by the logo image in the navigation bar",
+        "Logo has no visible black background box — blends naturally into the dark nav",
+        "Logo is 48px tall on desktop, 40px on mobile",
+        "Logo remains sharp and properly aligned across all breakpoints"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "modify",
+          "description": "Replace the text-based 'Imagine Unisex Salon' heading with an <img> element referencing frontend/public/assets/generated/salon-logo.dim_512x512.png. Apply inline style mix-blend-mode: lighten (or screen) to blend the black background seamlessly into the dark navigation bar. Set height to 48px on desktop (h-12) and 40px on mobile (h-10), maintaining aspect ratio with w-auto. Ensure the logo is wrapped in a clickable element that scrolls to the top or refreshes the page. Verify responsive alignment and sharpness across all breakpoints."
+        }
+      ]
+    },
+    {
+      "id": "REQ-35",
+      "summary": "Include the salon logo in the footer's brand/identity area",
+      "acceptanceCriteria": [
+        "Logo appears in the footer brand area",
+        "No black background box visible — blends into footer background",
+        "Logo is approximately 80px tall and properly responsive"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "modify",
+          "description": "Add the salon logo image (frontend/public/assets/generated/salon-logo.dim_512x512.png) to the footer's brand/identity section. Apply inline style mix-blend-mode: lighten to blend the black background into the dark footer background. Size the logo to approximately 80px height (h-20), maintaining aspect ratio. Position it centered or left-aligned to match the existing footer layout and ensure it remains crisp and responsive."
+        }
+      ]
+    },
+    {
+      "id": "REQ-36",
+      "summary": "Display the salon logo as the centrepiece of the loading screen animation",
+      "acceptanceCriteria": [
+        "Logo appears on the loading screen as the main visual element",
+        "Black background blends naturally into the dark loading screen background",
+        "Logo fades in smoothly as part of the existing loading animation",
+        "Logo is approximately 160px on desktop and 120px on mobile"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LoadingScreen.tsx",
+          "operation": "modify",
+          "description": "Add the salon logo image (frontend/public/assets/generated/salon-logo.dim_512x512.png) as the centrepiece of the loading animation, replacing or accompanying the current text-based salon name. Apply inline style mix-blend-mode: lighten so the black background disappears against the dark loading screen. Size the logo to approximately 160px on desktop (h-40) and 120px on mobile (h-30), maintaining aspect ratio. Integrate the logo into the existing cinematic entrance animation so it fades in smoothly with the spinning ring and progress bar."
+        }
+      ]
+    },
+    {
+      "id": "REQ-37",
+      "summary": "Set the favicon to the salon logo for the browser tab icon",
+      "acceptanceCriteria": [
+        "Browser tab displays the Imagine Unisex Salon logo as the favicon",
+        "Favicon link tag is present in frontend/index.html pointing to the logo asset"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add a <link rel='icon'> tag in the <head> section pointing to /assets/generated/salon-logo.dim_512x512.png so the salon logo appears as the browser tab icon (favicon). The browser will automatically scale the 512x512 image to the appropriate favicon sizes (16x16, 32x32, etc.). Ensure the tag is placed before the closing </head> tag."
+        }
+      ]
+    }
+  ]
+}
