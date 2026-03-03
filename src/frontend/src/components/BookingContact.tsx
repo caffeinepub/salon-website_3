@@ -1,0 +1,418 @@
+import { CheckCircle, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
+import { useState } from "react";
+import { SiInstagram, SiWhatsapp } from "react-icons/si";
+import { useSubmitBooking } from "../hooks/useQueries";
+import AnimatedSection from "./AnimatedSection";
+
+const PHONE = "+91 9917417861";
+const PHONE_TEL = "tel:+919917417861";
+const WHATSAPP_BASE = "https://wa.me/919917417861";
+const INSTAGRAM = "https://www.instagram.com/imagine_unisexsalon";
+const ADDRESS =
+  "Radhe Complex, Kashipur Bypass Rd, Rudrapur, Uttarakhand, India";
+const HOURS = "Mon–Sat: 9:00 AM – 8:00 PM | Sun: 10:00 AM – 6:00 PM";
+
+const SERVICES = [
+  "Haircut",
+  "Beard Styling",
+  "Hair Styling",
+  "Facial",
+  "Hair Coloring",
+  "Keratin Treatment",
+  "Makeup",
+];
+
+interface FormData {
+  name: string;
+  email: string;
+  phone: string;
+  service: string;
+  date: string;
+  time: string;
+}
+
+export default function BookingContact() {
+  const [form, setForm] = useState<FormData>({
+    name: "",
+    email: "",
+    phone: "",
+    service: "",
+    date: "",
+    time: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+  const [submittedData, setSubmittedData] = useState<FormData | null>(null);
+  const submitBooking = useSubmitBooking();
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  ) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      await submitBooking.mutateAsync({
+        clientName: form.name,
+        email: form.email,
+        phone: form.phone,
+        service: form.service,
+        preferredDate: form.date,
+        preferredTime: form.time,
+      });
+      setSubmittedData({ ...form });
+      setSubmitted(true);
+    } catch (err) {
+      console.error("Booking failed:", err);
+    }
+  };
+
+  const buildWhatsAppLink = (data: FormData) => {
+    const msg = `Hi, I'd like to book an appointment at Imagine Unisex Salon.\n\nService: ${data.service}\nDate: ${data.date}\nTime: ${data.time}\nName: ${data.name}\nPhone: ${data.phone}`;
+    return `${WHATSAPP_BASE}?text=${encodeURIComponent(msg)}`;
+  };
+
+  const resetForm = () => {
+    setForm({
+      name: "",
+      email: "",
+      phone: "",
+      service: "",
+      date: "",
+      time: "",
+    });
+    setSubmitted(false);
+    setSubmittedData(null);
+  };
+
+  return (
+    <section id="booking" className="py-20 lg:py-28 bg-charcoal">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AnimatedSection direction="up">
+          <div className="text-center mb-14">
+            <span className="text-gold text-sm font-medium tracking-[0.3em] uppercase">
+              Reserve Your Spot
+            </span>
+            <h2 className="font-serif text-4xl lg:text-5xl font-bold text-cream mt-2 mb-4">
+              Book an Appointment
+            </h2>
+            <div className="flex items-center justify-center gap-3">
+              <div className="h-px w-12 bg-gold/60" />
+              <div className="w-2 h-2 rounded-full bg-gold" />
+              <div className="h-px w-12 bg-gold/60" />
+            </div>
+          </div>
+        </AnimatedSection>
+
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
+          {/* Form */}
+          <AnimatedSection direction="left">
+            <div className="bg-charcoal/60 border border-gold/20 rounded-2xl p-6 lg:p-8">
+              {submitted && submittedData ? (
+                <div className="text-center py-8">
+                  <div className="w-16 h-16 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center mx-auto mb-4">
+                    <CheckCircle className="w-8 h-8 text-gold" />
+                  </div>
+                  <h3 className="font-serif text-2xl font-bold text-cream mb-2">
+                    Booking Confirmed!
+                  </h3>
+                  <p className="text-cream/60 mb-6 text-sm">
+                    Thank you,{" "}
+                    <span className="text-gold font-medium">
+                      {submittedData.name}
+                    </span>
+                    ! We've received your appointment request for{" "}
+                    <span className="text-gold font-medium">
+                      {submittedData.service}
+                    </span>{" "}
+                    on{" "}
+                    <span className="text-gold font-medium">
+                      {submittedData.date}
+                    </span>{" "}
+                    at{" "}
+                    <span className="text-gold font-medium">
+                      {submittedData.time}
+                    </span>
+                    .
+                  </p>
+
+                  {/* WhatsApp CTA */}
+                  <a
+                    href={buildWhatsAppLink(submittedData)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-green-600 hover:bg-green-500 text-white font-semibold rounded-full transition-colors duration-300 shadow-lg mb-4 w-full justify-center"
+                  >
+                    <SiWhatsapp className="w-5 h-5" />
+                    Confirm via WhatsApp
+                  </a>
+                  <p className="text-cream/40 text-xs mb-6">
+                    Tap above to send your booking details directly on WhatsApp
+                    for instant confirmation.
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={resetForm}
+                    className="text-gold hover:text-gold/80 text-sm underline underline-offset-4 transition-colors"
+                  >
+                    Book Another Appointment
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <h3 className="font-serif text-xl font-bold text-cream mb-1">
+                    Your Details
+                  </h3>
+
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="booking-name"
+                        className="block text-cream/60 text-xs font-medium mb-1.5 tracking-wide uppercase"
+                      >
+                        Full Name *
+                      </label>
+                      <input
+                        id="booking-name"
+                        type="text"
+                        name="name"
+                        value={form.name}
+                        onChange={handleChange}
+                        required
+                        placeholder="Your name"
+                        className="w-full bg-charcoal border border-gold/20 rounded-lg px-4 py-2.5 text-cream placeholder-cream/30 text-sm focus:outline-none focus:border-gold/60 transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="booking-phone"
+                        className="block text-cream/60 text-xs font-medium mb-1.5 tracking-wide uppercase"
+                      >
+                        Phone *
+                      </label>
+                      <input
+                        id="booking-phone"
+                        type="tel"
+                        name="phone"
+                        value={form.phone}
+                        onChange={handleChange}
+                        required
+                        placeholder="+91 XXXXX XXXXX"
+                        className="w-full bg-charcoal border border-gold/20 rounded-lg px-4 py-2.5 text-cream placeholder-cream/30 text-sm focus:outline-none focus:border-gold/60 transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="booking-email"
+                      className="block text-cream/60 text-xs font-medium mb-1.5 tracking-wide uppercase"
+                    >
+                      Email
+                    </label>
+                    <input
+                      id="booking-email"
+                      type="email"
+                      name="email"
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="your@email.com"
+                      className="w-full bg-charcoal border border-gold/20 rounded-lg px-4 py-2.5 text-cream placeholder-cream/30 text-sm focus:outline-none focus:border-gold/60 transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="booking-service"
+                      className="block text-cream/60 text-xs font-medium mb-1.5 tracking-wide uppercase"
+                    >
+                      Service *
+                    </label>
+                    <select
+                      id="booking-service"
+                      name="service"
+                      value={form.service}
+                      onChange={handleChange}
+                      required
+                      className="w-full bg-charcoal border border-gold/20 rounded-lg px-4 py-2.5 text-cream text-sm focus:outline-none focus:border-gold/60 transition-colors appearance-none"
+                    >
+                      <option value="" className="bg-charcoal">
+                        Select a service
+                      </option>
+                      {SERVICES.map((s) => (
+                        <option key={s} value={s} className="bg-charcoal">
+                          {s}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="booking-date"
+                        className="block text-cream/60 text-xs font-medium mb-1.5 tracking-wide uppercase"
+                      >
+                        Preferred Date *
+                      </label>
+                      <input
+                        id="booking-date"
+                        type="date"
+                        name="date"
+                        value={form.date}
+                        onChange={handleChange}
+                        required
+                        className="w-full bg-charcoal border border-gold/20 rounded-lg px-4 py-2.5 text-cream text-sm focus:outline-none focus:border-gold/60 transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="booking-time"
+                        className="block text-cream/60 text-xs font-medium mb-1.5 tracking-wide uppercase"
+                      >
+                        Preferred Time *
+                      </label>
+                      <input
+                        id="booking-time"
+                        type="time"
+                        name="time"
+                        value={form.time}
+                        onChange={handleChange}
+                        required
+                        className="w-full bg-charcoal border border-gold/20 rounded-lg px-4 py-2.5 text-cream text-sm focus:outline-none focus:border-gold/60 transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  {submitBooking.isError && (
+                    <p className="text-red-400 text-sm">
+                      Something went wrong. Please try again.
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={submitBooking.isPending}
+                    className="w-full py-3.5 bg-gold text-charcoal font-semibold rounded-full hover:bg-gold/90 transition-all duration-300 shadow-gold text-sm tracking-wide uppercase disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  >
+                    {submitBooking.isPending ? (
+                      <>
+                        <span className="w-4 h-4 border-2 border-charcoal/30 border-t-charcoal rounded-full animate-spin" />
+                        Submitting...
+                      </>
+                    ) : (
+                      "Confirm Appointment"
+                    )}
+                  </button>
+                </form>
+              )}
+            </div>
+          </AnimatedSection>
+
+          {/* Contact Info */}
+          <AnimatedSection direction="right">
+            <div className="space-y-6">
+              {/* Contact Details */}
+              <div className="bg-charcoal/60 border border-gold/20 rounded-2xl p-6">
+                <h3 className="font-serif text-xl font-bold text-cream mb-5">
+                  Get In Touch
+                </h3>
+                <div className="space-y-4">
+                  <a href={PHONE_TEL} className="flex items-start gap-4 group">
+                    <div className="w-10 h-10 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center flex-shrink-0 group-hover:bg-gold/20 transition-colors">
+                      <Phone className="w-4 h-4 text-gold" />
+                    </div>
+                    <div>
+                      <p className="text-cream/50 text-xs uppercase tracking-wide mb-0.5">
+                        Phone / WhatsApp
+                      </p>
+                      <p className="text-cream font-medium text-sm group-hover:text-gold transition-colors">
+                        {PHONE}
+                      </p>
+                    </div>
+                  </a>
+
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center flex-shrink-0">
+                      <MapPin className="w-4 h-4 text-gold" />
+                    </div>
+                    <div>
+                      <p className="text-cream/50 text-xs uppercase tracking-wide mb-0.5">
+                        Address
+                      </p>
+                      <p className="text-cream font-medium text-sm">
+                        {ADDRESS}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center flex-shrink-0">
+                      <Clock className="w-4 h-4 text-gold" />
+                    </div>
+                    <div>
+                      <p className="text-cream/50 text-xs uppercase tracking-wide mb-0.5">
+                        Hours
+                      </p>
+                      <p className="text-cream font-medium text-sm">{HOURS}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Quick WhatsApp Booking */}
+              <div className="bg-green-900/20 border border-green-500/20 rounded-2xl p-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <MessageCircle className="w-5 h-5 text-green-400" />
+                  <h3 className="font-serif text-lg font-bold text-cream">
+                    Quick WhatsApp Booking
+                  </h3>
+                </div>
+                <p className="text-cream/60 text-sm mb-4">
+                  Prefer to book via WhatsApp? Send us a message and we'll
+                  confirm your appointment instantly.
+                </p>
+                <a
+                  href={`${WHATSAPP_BASE}?text=${encodeURIComponent("Hi! I'd like to book an appointment at Imagine Unisex Salon.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-5 py-3 bg-green-600 hover:bg-green-500 text-white font-semibold rounded-full transition-colors duration-300 text-sm w-full justify-center"
+                >
+                  <SiWhatsapp className="w-4 h-4" />
+                  Book via WhatsApp
+                </a>
+              </div>
+
+              {/* Social */}
+              <div className="bg-charcoal/60 border border-gold/20 rounded-2xl p-6">
+                <h3 className="font-serif text-lg font-bold text-cream mb-4">
+                  Follow Us
+                </h3>
+                <a
+                  href={INSTAGRAM}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 group"
+                >
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500/20 to-purple-600/20 border border-pink-500/30 flex items-center justify-center group-hover:from-pink-500/30 group-hover:to-purple-600/30 transition-all">
+                    <SiInstagram className="w-4 h-4 text-pink-400" />
+                  </div>
+                  <div>
+                    <p className="text-cream font-medium text-sm group-hover:text-gold transition-colors">
+                      @imagine_unisexsalon
+                    </p>
+                    <p className="text-cream/40 text-xs">
+                      Follow for latest styles & offers
+                    </p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </AnimatedSection>
+        </div>
+      </div>
+    </section>
+  );
+}
